@@ -55,11 +55,17 @@ export function setView(v: ViewIn): void {
   const ra = A / TAU;
   const rb = B / TAU;
   const flat = Math.min(cw / A, ch / B) * 0.97;
-  const tube = Math.min((0.55 * cw) / (2 * ra), flat * 2.4);
+  const tube = Math.min((0.8 * cw) / (2 * ra), flat * 2.2);
   const donut = (0.9 * Math.min(cw, ch)) / (2 * (ra + rb));
   zoom = mix(mix(flat, tube, follow), donut, ring);
   cx = v.sw / 2;
   cy = v.top + fitH / 2;
+}
+
+// Screen shake: shifts the whole projected world without touching the HUD.
+export function nudge(dx: number, dy: number): void {
+  cx += dx;
+  cy += dy;
 }
 
 // a, b are camera-relative distances around and along the tube.

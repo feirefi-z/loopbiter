@@ -1,10 +1,10 @@
 // Every balance number lives here. Distances are world units, times are 60 Hz steps.
 export const T = {
-  short: 720,
-  long: 1200,
+  short: 600,
+  long: 1100,
 
-  head: { speed: 4.4, turn: 0.17, grip: 0.16, r: 8, fireEvery: 8, shotSpeed: 11, shotLife: 40 },
-  tail: { start: 4, max: 40, spacing: 18, tip: 100, r: 8, safe: 45 },
+  head: { speed: 4.4, turn: 0.17, grip: 0.16, r: 9, fireEvery: 8, shotSpeed: 11, shotLife: 40 },
+  tail: { start: 4, max: 40, spacing: 18, tip: 100, r: 9, safe: 45 },
   loop: { skip: 60, bite: 10, minArea: 1600, cooldown: 12, freeze: 5, bigDmg: 14, score: 50, bulletScore: 10, overflow: 200 },
   snap: { min: 8, keep: 4, radius: 80, dmg: 4, first: 5, accel: 0.22 },
 
@@ -12,19 +12,19 @@ export const T = {
   maxLives: 5,
   invuln: 120,
   lifeEvery: 20000,
-  deathClear: 260,
+  deathClear: 220,
 
   rock: { life: 1300, pickup: 22, chunk: 4 },
 
   // hp, radius, score — indexed by creature type id
   enemy: [
     { hp: 0, r: 0, score: 0 },
-    { hp: 1, r: 11, score: 40 }, // moth
-    { hp: 2, r: 9, score: 60 }, // tick
-    { hp: 3, r: 11, score: 90 }, // lancer
-    { hp: 3, r: 11, score: 110 }, // weaver
-    { hp: 8, r: 14, score: 160 }, // husk
-    { hp: 6, r: 10, score: 220 }, // rival
+    { hp: 1, r: 13, score: 40 }, // moth
+    { hp: 2, r: 11, score: 60 }, // tick
+    { hp: 3, r: 13, score: 90 }, // lancer
+    { hp: 3, r: 13, score: 110 }, // weaver
+    { hp: 8, r: 16, score: 160 }, // husk
+    { hp: 6, r: 12, score: 220 }, // rival
     { hp: 1, r: 40, score: 3000 }, // knot core
     { hp: 22, r: 20, score: 400 }, // knot coil
     { hp: 20, r: 36, score: 300 }, // orchard boulder
@@ -46,8 +46,8 @@ export const T = {
   wave: { enterTime: 110, stagger: 7, squadGap: 50, atkBase: 150, atkMin: 55, atkRamp: 0.06, gap: 66, row: 56 },
   moth: { tele: 32, speed: 4.5, turn: 0.045, home: 100, end: 150, fireAt: 40 },
   tick: { tele: 24, speed: 3.1, crawl: 50, giveUp: 600 },
-  lancer: { tele: 55, aim: 25, speed: 13, run: 55 },
-  weaver: { tele: 30, arm: 80, span: 200, speed: 3.4, drift: 1, spin: 0.005, last: 520, maxLen: 460, width: 6 },
+  lancer: { tele: 55, aim: 25, speed: 12, run: 40 },
+  weaver: { tele: 30, arm: 80, span: 150, speed: 3.4, drift: 1, spin: 0.005, last: 520, maxLen: 380, width: 6 },
   husk: { speed: 1.05, turn: 0.018, cycle: 210, tele: 45, spread: 0.3 },
   rival: { speed: 3.2, turn: 0.06, tail: 3, sense: 130, tele: 26, lunge: 7.5, lungeFor: 28, rest: 150 },
 
