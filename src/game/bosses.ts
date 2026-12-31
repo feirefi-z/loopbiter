@@ -84,7 +84,7 @@ function moveTo(g: Game, e: Enemy, x: number, y: number, ease: number): void {
 function knot(g: Game, b: Boss): void {
   const k = T.knot;
   const core = b.head!;
-  b.a += 0.008;
+  b.a += 0.004;
   if (b.left <= 2) {
     const dx = g.dx(b.x, g.hx);
     const dy = g.dy(b.y, g.hy);
@@ -109,7 +109,6 @@ function knot(g: Game, b: Boss): void {
       }
     } else if (c.state === ATK) {
       rad = k.rest + (k.reach - k.rest) * Math.min(1, c.t / 30);
-      c.ay += 0.004;
       if (c.t >= k.expose) {
         c.state = RET;
         c.t = 0;

@@ -309,8 +309,10 @@ function creatures(f: Frame, far: boolean): void {
     }
     project(ix(e), iy(e), hop, P);
     if (P.far !== far) continue;
+    alpha(e.state === ENTER ? 0.5 : 1);
     drawSprite(ctx, f.sprites.foe[e.type], P.x, P.y, px * P.s, rot, sx, sy);
   }
+  alpha(1);
   flat();
 }
 

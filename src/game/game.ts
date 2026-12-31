@@ -598,7 +598,8 @@ export class Game {
         }
         continue;
       }
-      if (!e.harm || safe) continue;
+      // Squads are not solid until they finish swooping in; no cheap entry deaths.
+      if (!e.harm || safe || e.state === ENTER) continue;
       const hit = (e.r + hr * 0.7) * (e.r + hr * 0.7);
       if (this.d2(e.x, e.y, this.hx, this.hy) < hit) this.hitHead();
       else if (tailOpen) {

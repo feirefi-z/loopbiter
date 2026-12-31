@@ -38,16 +38,20 @@ let last = 0;
 let clock = 0;
 let padHeld = 0;
 let bot = false;
+let dpr = 1;
+let wasReady = false;
 
 function resize(): void {
-  ui.u = Math.min(devicePixelRatio || 1, 2);
-  ui.sw = canvas.width = Math.round(innerWidth * ui.u);
-  ui.sh = canvas.height = Math.round(innerHeight * ui.u);
+  dpr = Math.min(devicePixelRatio || 1, 2);
+  // Interface sizes grow on tablets and desktops so nothing ends up tiny.
+  ui.u = dpr * Math.min(2, Math.max(1, Math.min(innerWidth, innerHeight) / 400));
+  ui.sw = canvas.width = Math.round(innerWidth * dpr);
+  ui.sh = canvas.height = Math.round(innerHeight * dpr);
   const cs = getComputedStyle(safeEl);
-  ui.safe.t = parseFloat(cs.paddingTop) * ui.u || 0;
-  ui.safe.r = parseFloat(cs.paddingRight) * ui.u || 0;
-  ui.safe.b = parseFloat(cs.paddingBottom) * ui.u || 0;
-  ui.safe.l = parseFloat(cs.paddingLeft) * ui.u || 0;
+  ui.safe.t = parseFloat(cs.paddingTop) * dpr || 0;
+  ui.safe.r = parseFloat(cs.paddingRight) * dpr || 0;
+  ui.safe.b = parseFloat(cs.paddingBottom) * dpr || 0;
+  ui.safe.l = parseFloat(cs.paddingLeft) * dpr || 0;
 }
 
 function apply(): void {
@@ -225,8 +229,8 @@ const within = (x: number, y: number, c: { x: number; y: number; r: number }) =>
 const touch = new Touch(canvas, {
   press: (cx, cy) => {
     wake();
-    const x = cx * ui.u;
-    const y = cy * ui.u;
+    const x = cx * dpr;
+    const y = cy * dpr;
     if (menu.screen) {
       menu.tap(x, y);
       return true;
@@ -239,7 +243,7 @@ const touch = new Touch(canvas, {
     return true;
   },
   second: () => (snapQueued = true),
-  hover: (cx, cy) => menu.hover(cx * ui.u, cy * ui.u),
+  hover: (cx, cy) => menu.hover(cx * dpr, cy * dpr),
 });
 
 function onPad(which: 'a' | 'start'): void {
@@ -277,6 +281,8 @@ function update(dt: number): void {
   if (acc >= 1) acc = 0;
   fx.update(dt * 60, game.freeze > 0);
   if (demo) return;
+  if (game.snapReady && !wasReady) synth.tone(synth.sfx, 'triangle', 587, synth.now, 0.18, 0.14, 880);
+  wasReady = game.snapReady;
   music.layers = game.segs.length >= 28 ? 3 : game.segs.length >= 16 ? 2 : game.segs.length >= T.snap.min ? 1 : 0;
   if (!save.tut && game.phase !== 'tutorial') {
     save.tut = true;
@@ -288,7 +294,7 @@ function update(dt: number): void {
 
 function draw(): void {
   const L = layout(ui);
-  drawWorld({ ctx, sw: ui.sw, sh: ui.sh, top: demo ? ui.safe.t : L.top, u: ui.u, g: game, alpha: paused ? 1 : acc, fx, sprites, now: clock, reduced: save.reduced });
+  drawWorld({ ctx, sw: ui.sw, sh: ui.sh, top: demo ? ui.safe.t : L.top + 30 * ui.u, u: ui.u, g: game, alpha: paused ? 1 : acc, fx, sprites, now: clock, reduced: save.reduced });
   if (!demo) {
     drawHud(ctx, game, ui, sprites, clock);
     if (touch.active && !menu.screen) {
@@ -296,11 +302,11 @@ function draw(): void {
       ctx.strokeStyle = INK;
       ctx.lineWidth = 2 * ui.u;
       ctx.beginPath();
-      ctx.arc(touch.ox * ui.u, touch.oy * ui.u, 46 * ui.u, 0, Math.PI * 2);
+      ctx.arc(touch.ox * dpr, touch.oy * dpr, 46 * dpr, 0, Math.PI * 2);
       ctx.stroke();
       ctx.fillStyle = INK;
       ctx.beginPath();
-      ctx.arc(touch.kx * ui.u, touch.ky * ui.u, 13 * ui.u, 0, Math.PI * 2);
+      ctx.arc(touch.kx * dpr, touch.ky * dpr, 13 * dpr, 0, Math.PI * 2);
       ctx.fill();
       ctx.globalAlpha = 1;
     }

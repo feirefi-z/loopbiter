@@ -1,7 +1,7 @@
 import { T } from '../tuning';
 import type { Game } from '../game/game';
 import { stageInfo } from '../game/waves';
-import { print, text, textWidth } from './font';
+import { print, text } from './font';
 import { BONE, INK, MUSTARD, PINK, TEAL } from './palette';
 import { drawSprite, type Sprites } from './sprites';
 
@@ -23,7 +23,7 @@ export interface Layout {
 export function layout(ui: Ui): Layout {
   const { u, safe } = ui;
   return {
-    top: safe.t + 52 * u,
+    top: safe.t + 66 * u,
     snap: { x: ui.left ? safe.l + 60 * u : ui.sw - safe.r - 60 * u, y: ui.sh - safe.b - 66 * u, r: 40 * u },
     pause: { x: ui.sw / 2, y: safe.t + 24 * u, r: 22 * u },
   };
@@ -35,12 +35,10 @@ const PROMPTS = [
   ['SPACE TO SNAP', 'TAP SNAP'],
 ];
 
+// Transient words sit in the strip under the HUD, never over the action.
 function banner(ctx: CanvasRenderingContext2D, ui: Ui, str: string, y: number, fade: number): void {
-  const size = Math.max(2, Math.min(Math.round(5 * ui.u), Math.floor((ui.sw * 0.86) / (str.length * 6))));
+  const size = Math.max(2, Math.min(Math.round(4 * ui.u), Math.floor((ui.sw * 0.9) / (str.length * 6))));
   ctx.globalAlpha = fade;
-  const w = textWidth(str, size);
-  ctx.fillStyle = BONE;
-  ctx.fillRect(ui.sw / 2 - w / 2 - 2 * size, y - 2 * size, w + 4 * size, 9 * size);
   print(ctx, str, ui.sw / 2, y, size, INK, PINK, 0.5);
   ctx.globalAlpha = 1;
 }
@@ -62,7 +60,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, g: Game, ui: Ui, sprites:
 
   const n = g.segs.length;
   const ready = g.snapReady;
-  const bw = Math.min(150 * u, ui.sw * 0.4);
+  const bw = Math.min(130 * u, ui.sw * 0.34);
   const by = y0 + big * 5 + 7 * u;
   const bh = 6 * u;
   ctx.fillStyle = INK;
@@ -74,7 +72,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, g: Game, ui: Ui, sprites:
   ctx.fillStyle = MUSTARD;
   ctx.fillRect(x0 + (bw * T.snap.min) / T.tail.max - u, by - 2 * u, 2 * u, bh + 4 * u);
   const pulse = ready && Math.floor(now / 20) % 2 === 0;
-  text(ctx, ready ? `SNAP +${n * n * 10}` : `TAIL ${n}`, x0 + bw + 8 * u, by - (small * 5 - bh) / 2, small, ready ? (pulse ? TEAL : INK) : INK);
+  text(ctx, ready ? `SNAP +${n * n * 10}` : `TAIL ${n}`, x0, by + bh + 5 * u, small, ready ? (pulse ? TEAL : INK) : INK);
 
   if (ui.touch) {
     const s = L.snap;
@@ -94,11 +92,11 @@ export function drawHud(ctx: CanvasRenderingContext2D, g: Game, ui: Ui, sprites:
     ctx.globalAlpha = 1;
   }
 
-  const mid = L.top + (ui.sh - L.top) * 0.3;
+  const y = L.top + 6 * u;
   if (g.phase === 'intro' && !g.morphing) {
     const t = g.phaseT / T.flow.intro;
-    banner(ctx, ui, stageInfo(g.mode, g.stage).label, mid, Math.min(1, t * 5, (1 - t) * 5 + 0.2));
+    banner(ctx, ui, stageInfo(g.mode, g.stage).label, y, Math.min(1, t * 5, (1 - t) * 5 + 0.2));
   } else if (g.phase === 'tutorial' && g.tut < 3) {
-    banner(ctx, ui, PROMPTS[g.tut][ui.touch ? 1 : 0], L.top + (ui.sh - L.top) * 0.42, Math.min(1, g.phaseT / 20));
+    banner(ctx, ui, PROMPTS[g.tut][ui.touch ? 1 : 0], y, Math.min(1, g.phaseT / 20));
   }
 }
