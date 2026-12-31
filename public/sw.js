@@ -9,8 +9,9 @@ self.addEventListener('install', (event) => {
       const page = await fetch('./', { cache: 'no-cache' });
       const html = await page.clone().text();
       await cache.put('./', page);
-      const assets = [...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|png|webmanifest))"/g)].map((m) => m[1]);
-      await cache.addAll(assets);
+      const assets = new Set([...html.matchAll(/(?:src|href)="([^"#]+\.(?:js|css|png|webmanifest))"/g)].map((m) => m[1]));
+      // addAll rejects duplicate URLs, and the icon is linked twice.
+      await cache.addAll([...assets, 'icon-512.png']);
       await self.skipWaiting();
     })(),
   );
