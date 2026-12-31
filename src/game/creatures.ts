@@ -165,10 +165,17 @@ function weaver(g: Game, e: Enemy): void {
       e.t = 0;
     }
   } else if (e.state === ATK) {
+    if (!e.link) {
+      // No partner left to spin a thread with: it hunts alone.
+      seek(g, e, g.hx, g.hy, w.lone);
+      if (e.t > w.last) e.state = RET;
+      return;
+    }
     const p = g.enemies.find((o) => o.id === e.link);
     if (!p || p.dead || (p.state !== ATK && p.state !== TELE) || e.t > w.last) {
       e.state = RET;
       e.tele = 0;
+      e.link = 0;
       return;
     }
     const lead = e.n === 1 ? e : p;

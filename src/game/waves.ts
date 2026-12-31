@@ -127,15 +127,17 @@ export function direct(g: Game): void {
     .sort((a, b) => Math.hypot(a.sx - lead.sx, a.sy - lead.sy) - Math.hypot(b.sx - lead.sx, b.sy - lead.sy));
   const group = [lead, ...mates.slice(0, GROUP[lead.type] - 1)];
   if (lead.type === WEAVER) {
-    if (group.length < 2) return;
     const [a, b] = group;
-    a.link = b.id;
-    b.link = a.id;
-    a.n = 1;
-    b.n = -1;
-    a.ang = g.rng.next() * Math.PI * 2;
-    a.ax = a.x + g.dx(a.x, b.x) / 2;
-    a.ay = a.y + g.dy(a.y, b.y) / 2;
+    a.link = 0;
+    if (b) {
+      a.link = b.id;
+      b.link = a.id;
+      a.n = 1;
+      b.n = -1;
+      a.ang = g.rng.next() * Math.PI * 2;
+      a.ax = a.x + g.dx(a.x, b.x) / 2;
+      a.ay = a.y + g.dy(a.y, b.y) / 2;
+    }
   }
   for (const e of group) {
     e.state = TELE;

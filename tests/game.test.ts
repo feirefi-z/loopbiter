@@ -122,8 +122,10 @@ describe('severing', () => {
     expect(g.segs.length).toBe(12);
     expect(g.segs[9].gun).toBe(0);
     g.tailSafe = 0;
-    g.sever(3);
-    expect(g.segs.length).toBe(3);
+    g.sever(6);
+    expect(g.segs.length).toBe(6);
+    g.sever(0);
+    expect(g.segs.length).toBe(T.snap.keep);
   });
 
   it('splits rocks when shot and returns the smallest pieces', () => {

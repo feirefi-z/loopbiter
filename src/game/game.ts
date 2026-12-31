@@ -244,7 +244,9 @@ export class Game {
     this.anyDead = true;
   }
 
+  // The first few segments are bone: a bite never takes them.
   sever(i: number, force = false): void {
+    i = Math.max(i, T.snap.keep);
     if (i >= this.segs.length) return;
     if (!force) {
       let guard = -1;
@@ -326,7 +328,7 @@ export class Game {
     const gained: number[] = [];
     let n = 0;
     for (const e of this.enemies) {
-      if (e.dead || e.delay > 0) continue;
+      if (e.dead || this.hidden(e)) continue;
       const riding = e.state === LATCH && (e.link + 1) * T.tail.spacing <= loop.arc;
       if (!riding && !inLoop(loop, e.x, e.y, this.w, this.h)) continue;
       if (e.capt) {

@@ -55,7 +55,7 @@ export function drawHud(ctx: CanvasRenderingContext2D, g: Game, ui: Ui, sprites:
   const y0 = safe.t + 10 * u;
   print(ctx, String(g.score), x0, y0, big, INK, PINK);
 
-  for (let i = 0; i < g.lives; i++) {
+  for (let i = 0; i < Math.min(g.lives, T.maxLives); i++) {
     drawSprite(ctx, sprites.head, ui.sw - safe.r - (20 + i * 24) * u, y0 + 8 * u, 2 * u, 0);
   }
   ctx.setTransform(1, 0, 0, 1, 0, 0);

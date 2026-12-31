@@ -55,7 +55,7 @@ export function setView(v: ViewIn): void {
   const ra = A / TAU;
   const rb = B / TAU;
   const flat = Math.min(cw / A, ch / B) * 0.97;
-  const tube = Math.min((0.8 * cw) / (2 * ra), flat * 2.2);
+  const tube = Math.min((0.62 * cw) / (2 * ra), flat * 1.7);
   const donut = (0.9 * Math.min(cw, ch)) / (2 * (ra + rb));
   zoom = mix(mix(flat, tube, follow), donut, ring);
   cx = v.sw / 2;

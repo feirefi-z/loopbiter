@@ -154,7 +154,7 @@ function trailPoint(trail: Pt[], dist: number, out: Pt): void {
 }
 
 const chain: Pt[] = [];
-const TIP = 4;
+const TIP = 10;
 
 function tail(f: Frame, far: boolean): void {
   const n = g.segs.length;
@@ -177,7 +177,7 @@ function tail(f: Frame, far: boolean): void {
       project(chain[i].x, chain[i].y, 0, P);
       project(chain[i + 1].x, chain[i + 1].y, 0, Q);
       if (P.far !== far || Math.hypot(P.x - Q.x, P.y - Q.y) > 60 * P.s) continue;
-      const taper = i < n ? 1 : 1 - (i - n + 1) / (TIP + 1);
+      const taper = i < n ? 1 : 0.5 * (1 - (i - n) / TIP);
       ctx.lineWidth = Math.max(1.5, 13 * P.s * taper);
       ctx.beginPath();
       ctx.moveTo(P.x + off, P.y + off);
